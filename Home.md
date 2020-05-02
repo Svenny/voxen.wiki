@@ -3,16 +3,16 @@ Pre-alpha - implement all the features we've seen in Voxen tech demo back in 201
 
 Priority development directions:
 - Input & controls
-  - GLFW key/mouse callbacks
+  - GLFW key/mouse callbacks ([#3](/Svenny/voxen/issues/3))
   - Mapping key codes to actions
   - Queue for tick-rate input events
-  - Player controller (camera, movement)
+  - Player controller (camera, movement) ([#4](/Svenny/voxen/issues/4))
 - Config & saves
   - Create user data directory
-  - Config class
+  - Config class ([#5](/Svenny/voxen/issues/5))
   - Runtime config read/write
   - World save/load
-  - CLI
+  - CLI ([#6](/Svenny/voxen/issues/6))
     - Debug commands
     - Poor man's GUI replacement
 - World simulation
@@ -26,7 +26,7 @@ Priority development directions:
   - Improve chunk cache
   - Voxel brush
 - Rendering
-  - Design rendering subsystem architecture
+  - Design rendering subsystem architecture ([#2](/Svenny/voxen/issues/2))
   - Decouple rendering from simulation
   - Vulkan pipelines (with shaders)
     - Terrain pipeline
