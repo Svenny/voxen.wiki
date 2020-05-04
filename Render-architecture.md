@@ -1,15 +1,13 @@
 ## Entities not using `VkDeviceMemory`
 
-### VulkanBase
+### VulkanRender
 - Instance
 - Physical device
 - Device
 
-
+Responsibe for: creating/destroying instance, selecting physical device, creating/destroying/recreating device, initiating frame rendering. It will also create all other Vulkan-related classes described below.
 
 Rationale: this stuff is not directly related to graphics. Also it needs to be accessible from a lot of other classes (mostly relates to VkDevice). In case of lost device this class is intended to be the only survivor (who will either try to restart the rendering subsystem or terminate the game).
-
-**Question:** is this _Base_ suffix meaningful?
 
 ### VulkanSwapchain
 - Surface
@@ -38,8 +36,6 @@ Rationale: this is a "generic" graphics-related stuff - it doesn't depend on any
 - Pipeline layouts
 - Pipelines
 - Pipeline cache
-- Descriptor pools
-- Descriptor sets
 
 Responsible for: creating/destroying pipelines, updating dynamic state, updating push constants.
 
@@ -58,11 +54,10 @@ Rationale: render passes are the core of all graphics algorithms. Walking the ga
 
 ### VulkanDescriptorManager
 - Descriptor pools
+- Descriptor set layouts
 - Descriptor sets
 
-Responsible for: creating/destroying descriptor pools, allocating/writing descriptor sets.
-
-**Question:** what is the rationale for a separate class? Can it be merged with another one?
+Responsible for: creating/destroying descriptor pools, descriptor set layouts, allocating/writing descriptor sets.
 
 ## Entities using `VkDeviceMemory` (resource management)
 
@@ -70,13 +65,11 @@ Responsible for: creating/destroying descriptor pools, allocating/writing descri
 
 (this one is about device-visible memory allocation, not `VkAllocationCallbacks`)
 
-- Device memory objects
+- `VkDeviceMemory`
 
 Responsible for: doing device memory allocations, assisting in resource allocation by finding the suitable memory heap and type.
 
 Rationale: as with pipelines, Vulkan encourages centralized memory management. Moreover, selecting memory heaps and types is a non-trivial task by itself - it's better to be handled by a dedicated class.
-
-**Question:** what about using host-local memory as a swap space in case device-local memory is not enough for all resources?
 
 ### VulkanTextureManager
 
@@ -96,9 +89,12 @@ Responsible for: creating/destroying buffers, uploading data.
 
 Rationale: buffers don't fit logically into any of the above classes.
 
-## Render process
+## Approximate overview of one frame rendering process
 
-**TBD**
+It should roughly look as follows:
+1. Frame rendering is initiated by the game loop with a call to `VulkanRender::renderWorld(...)` passing the latest world's state, intra- or extrapolation factor and other stuff.
+2. `VulkanRender` asks `VulkanSwapchain` to acquire the next frame
+3. TBD
 
 ***
 
