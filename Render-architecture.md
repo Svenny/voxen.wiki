@@ -1,5 +1,3 @@
-# Voxen render architecture
-
 ## Entities not using `VkDeviceMemory`
 
 _VulkanBase_
@@ -19,6 +17,8 @@ _VulkanSwapchain_
 - Framebuffers
 - Swapchain-related syncs
 
+Responsible for: swapchain creation/destruction/recreation, frame acquisition and presentation.
+
 Rationale: almost all of this stuff (except surface and syncs) has to be recreated when the swapchain goes out of date. At the same time surface and syncs fit logically into its scope of responsibility.
 
 _VulkanRender_
@@ -28,23 +28,24 @@ _VulkanRender_
 - Command buffers
 - Command buffer- and sync-related syncs
 
-Rationale: this is a "generic" graphics-related stuff - it doesn't depend on any specific graphics algorithm (i.e. pipeline state, shaders, render passes, textures, buffers etc.). This class is responsible for beginning and ending the frame.
+Responsible for: getting queues, command pools creation/destruction, command buffers allocation, initiating/finishing command buffers recording, submitting them.
 
-**Question:** who is responsible for frame acquisition and presentation?
+Rationale: this is a "generic" graphics-related stuff - it doesn't depend on any specific graphics algorithm (i.e. pipeline state, shaders, render passes, textures, buffers etc.).
 
-_VulkanPipelineManager_
+_VulkanPipelineMaster_
 - Pipeline layouts
 - Pipelines
-- Render passes
 - Pipeline cache
+- Descriptor pools
+- Descriptor sets
+
+Responsible for: creating/destroying pipelines, render passes, descriptor pools and sets, updating dynamic state, updating descriptor sets, writing push constants.
 
 Rationale: centralized pipeline creation is strongly encouraged in Vulkan as it gives the driver more opportunities to reuse common parts and minimize pipeline switching overhead.
 
-**Question:** is it responsible for descriptor sets?
-
-**Question:** and what about push constants?
-
 **Question:** will it become a God-like object once the number of pipelines reaches 10-20 or more? On the other side, do we really need so many pipelines?
+
+_VulkanRenderPassMaster_
 
 ## Entities using `VkDeviceMemory` (resource management)
 
@@ -52,19 +53,25 @@ _VulkanMemoryAllocator_
 
 (this one is about device-visible memory allocation, not `VkAllocationCallbacks`)
 
-**TBD**
+- Device memory objects
+
+Responsible for: doing device memory allocations, assisting in resource allocation by finding the suitable memory heap and type.
 
 Rationale: as with pipelines, Vulkan encourages centralized memory management. Moreover, selecting memory heaps and types is a non-trivial task by itself - it's better to be handled by a dedicated class.
 
 _VulkanTextureManager_
 
-**TBD**
+- Images
+- Image views
+- Samplers
+
+Responsible for: creating/destroying textures and samplers, reading and uploading data, mipmaps generation.
 
 _VulkanBufferManager_
 
-**TBD**
+- Buffers
 
-**Question:** what about staged uploads?
+Responsible for: creating/destroying buffers, uploading data.
 
 ## Render process
 
