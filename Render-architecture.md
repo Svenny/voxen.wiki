@@ -1,15 +1,17 @@
 ## Entities not using `VkDeviceMemory`
 
-_VulkanBase_
+### VulkanBase
 - Instance
 - Physical device
 - Device
+
+
 
 Rationale: this stuff is not directly related to graphics. Also it needs to be accessible from a lot of other classes (mostly relates to VkDevice). In case of lost device this class is intended to be the only survivor (who will either try to restart the rendering subsystem or terminate the game).
 
 **Question:** is this _Base_ suffix meaningful?
 
-_VulkanSwapchain_
+### VulkanSwapchain
 - Surface
 - Swapchain
 - Images
@@ -21,7 +23,7 @@ Responsible for: swapchain creation/destruction/recreation, frame acquisition an
 
 Rationale: almost all of this stuff (except surface and syncs) has to be recreated when the swapchain goes out of date. At the same time surface and syncs fit logically into its scope of responsibility.
 
-_VulkanCommandMaster_
+### VulkanCommandManager
 - Grapihcs queue
 - Present queue
 - Command pool
@@ -32,7 +34,7 @@ Responsible for: getting queues, command pools creation/destruction, command buf
 
 Rationale: this is a "generic" graphics-related stuff - it doesn't depend on any specific graphics algorithm (i.e. pipeline state, shaders, render passes, textures, buffers etc.).
 
-_VulkanPipelineMaster_
+### VulkanPipelineManager
 - Pipeline layouts
 - Pipelines
 - Pipeline cache
@@ -45,22 +47,26 @@ Rationale: centralized pipeline creation is strongly encouraged in Vulkan as it 
 
 **Note:** it may become a God-like object once the number of pipelines reaches 10-20 or more. On the other side, do we really need so many pipelines?
 
-_VulkanRenderPassMaster_
+### VulkanRenderPassManager
 - Render passes
 
 Responsible for: creating/destroying render passes, walking over rendering graph.
 
+Rationale: render passes are the core of all graphics algorithms. Walking the game rendering graph is about the same as running the game loop in terms of (internal) complexity.
+
 **Note:** same thing as above. Once again, do we really need so many render passes?
 
-_VulkanDescriptorMaster_
+### VulkanDescriptorManager
 - Descriptor pools
 - Descriptor sets
 
 Responsible for: creating/destroying descriptor pools, allocating/writing descriptor sets.
 
+**Question:** what is the rationale for a separate class? Can it be merged with another one?
+
 ## Entities using `VkDeviceMemory` (resource management)
 
-_VulkanMemoryAllocator_
+### VulkanMemoryAllocator
 
 (this one is about device-visible memory allocation, not `VkAllocationCallbacks`)
 
@@ -70,7 +76,9 @@ Responsible for: doing device memory allocations, assisting in resource allocati
 
 Rationale: as with pipelines, Vulkan encourages centralized memory management. Moreover, selecting memory heaps and types is a non-trivial task by itself - it's better to be handled by a dedicated class.
 
-_VulkanTextureManager_
+**Question:** what about using host-local memory as a swap space in case device-local memory is not enough for all resources?
+
+### VulkanTextureManager
 
 - Images
 - Image views
@@ -78,12 +86,20 @@ _VulkanTextureManager_
 
 Responsible for: creating/destroying textures and samplers, reading and uploading data, mipmaps generation.
 
-_VulkanBufferManager_
+Rationale: textures are a pretty broad topic, which well deserves a dedicated class.
+
+### VulkanBufferManager
 
 - Buffers
 
 Responsible for: creating/destroying buffers, uploading data.
 
+Rationale: buffers don't fit logically into any of the above classes.
+
 ## Render process
 
 **TBD**
+
+***
+
+_P.S. Why do we have so many managers here? Where are all the workers?_
