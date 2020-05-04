@@ -21,7 +21,7 @@ Responsible for: swapchain creation/destruction/recreation, frame acquisition an
 
 Rationale: almost all of this stuff (except surface and syncs) has to be recreated when the swapchain goes out of date. At the same time surface and syncs fit logically into its scope of responsibility.
 
-_VulkanRender_
+_VulkanCommandMaster_
 - Grapihcs queue
 - Present queue
 - Command pool
@@ -39,13 +39,24 @@ _VulkanPipelineMaster_
 - Descriptor pools
 - Descriptor sets
 
-Responsible for: creating/destroying pipelines, render passes, descriptor pools and sets, updating dynamic state, updating descriptor sets, writing push constants.
+Responsible for: creating/destroying pipelines, updating dynamic state, updating push constants.
 
 Rationale: centralized pipeline creation is strongly encouraged in Vulkan as it gives the driver more opportunities to reuse common parts and minimize pipeline switching overhead.
 
-**Question:** will it become a God-like object once the number of pipelines reaches 10-20 or more? On the other side, do we really need so many pipelines?
+**Note:** it may become a God-like object once the number of pipelines reaches 10-20 or more. On the other side, do we really need so many pipelines?
 
 _VulkanRenderPassMaster_
+- Render passes
+
+Responsible for: creating/destroying render passes, walking over rendering graph.
+
+**Note:** same thing as above. Once again, do we really need so many render passes?
+
+_VulkanDescriptorMaster_
+- Descriptor pools
+- Descriptor sets
+
+Responsible for: creating/destroying descriptor pools, allocating/writing descriptor sets.
 
 ## Entities using `VkDeviceMemory` (resource management)
 
