@@ -92,9 +92,16 @@ Rationale: buffers don't fit logically into any of the above classes.
 ## Approximate overview of one frame rendering process
 
 It should roughly look as follows:
+
 1. Frame rendering is initiated by the game loop with a call to `VulkanRender::renderWorld(...)` passing the latest world's state, intra- or extrapolation factor and other stuff.
-2. `VulkanRender` asks `VulkanSwapchain` to acquire the next frame
-3. TBD
+2. `VulkanRender` asks `VulkanSwapchain` to acquire the next frame.
+3. `VulkanRender` asks `VulkanCommandManager` to begin recording command buffer.
+4. `VulkanRender` calls `VulkanRenderPassManager` to begin render pass.
+5. `VulkanRenderPassManager` traverses the rendering graph, calling other things on the way (binding pipelines, buffers, descriptor sets etc.). Actual graphics algorithms are executed here.
+6. `VulkanRender` asks `VulkanCommandManager` to finish recording command buffer and submit it.
+7. `VulkanRender` asks `VulkanSwapchain` to present the frame.
+
+Of course, all of this is done with proper synchronization and in parallel where feasible.
 
 ***
 
