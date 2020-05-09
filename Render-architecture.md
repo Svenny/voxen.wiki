@@ -1,13 +1,22 @@
 ## Entities not using `VkDeviceMemory`
 
-### VulkanRender
+### Render
+- `Vulkan*` class instances
+
+Responsible for: starting/stopping rendering subsystem, initiating frame rendering.
+
+Rationale: this class is a bridge between Vulkan-specific code and the other codebase. This way, its main role is to prevent `Vk*` things from being seen by any outside code.
+
+### VulkanBase
 - Instance
+
+Responsible for: creating/destroying instance, checking version, layers/extensions and enabling instance-level debug functionality.
+
+### VulkanDevice
 - Physical device
 - Device
 
-Responsibe for: creating/destroying instance, selecting physical device, creating/destroying/recreating device, initiating frame rendering. It will also create all other Vulkan-related classes described below.
-
-Rationale: this stuff is not directly related to graphics. Also it needs to be accessible from a lot of other classes (mostly relates to VkDevice). In case of lost device this class is intended to be the only survivor (who will either try to restart the rendering subsystem or terminate the game).
+Responsibe for: selecting physical device, creating/destroying/recreating device.
 
 ### VulkanSwapchain
 - Surface
