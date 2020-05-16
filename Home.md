@@ -9,10 +9,10 @@ Priority development directions:
   - ~~Player controller (camera, movement) ([#4](/Svenny/voxen/issues/4))~~
 - Config & saves
   - Create user data directory
-  - Config class ([#5](/Svenny/voxen/issues/5))
-  - Runtime config read/write
+  - ~~Config class ([#5](/Svenny/voxen/issues/5))~~
+  - ~~Runtime config read/write ([#5](/Svenny/voxen/issues/5))~~
   - World save/load
-  - CLI ([#6](/Svenny/voxen/issues/6))
+  - ~~CLI ([#6](/Svenny/voxen/issues/6))~~
     - Debug commands
     - Poor man's GUI replacement
 - World simulation
