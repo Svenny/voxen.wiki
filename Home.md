@@ -26,7 +26,7 @@ Priority development directions:
   - Improve chunk cache
   - Voxel brush
 - Rendering
-  - Design rendering subsystem architecture ([#2](/Svenny/voxen/issues/2))
+  - ~~Design rendering subsystem architecture ([#2](/Svenny/voxen/issues/2))~~
   - ~~Decouple rendering from simulation~~
   - Vulkan pipelines (with shaders)
     - Terrain pipeline
