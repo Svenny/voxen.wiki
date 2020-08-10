@@ -30,7 +30,7 @@ Priority development directions:
   - ~~Decouple rendering from simulation~~
   - Vulkan pipelines (with shaders)
     - Terrain pipeline
-    - Debug octree nodes pipeline
+    - ~~Debug octree nodes pipeline~~
     - Debug text pipeline
     - Skybox pipeline
     - Voxel brush pipeline
@@ -40,7 +40,7 @@ Priority development directions:
     - Vertex/index buffers
     - Automatic memory type selection
     - Staged uploads
-  - Integrate shaders compilation into build process ([#9](/Svenny/voxen/issues/9))
+  - ~~Integrate shaders compilation into build process ([#9](/Svenny/voxen/issues/9))~~
 
 Other directions:
 - Decouple rendering and ticking into separate threads
