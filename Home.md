@@ -43,6 +43,6 @@ Priority development directions:
   - ~~Integrate shaders compilation into build process ([#9](/Svenny/voxen/issues/9))~~
 
 Other directions:
-- Decouple rendering and ticking into separate threads
+- ~~Decouple rendering and ticking into separate threads~~
 - Unified file I/O infrastructure
 - Switch to HLSL for shaders
