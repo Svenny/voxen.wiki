@@ -1,3 +1,7 @@
+**WARNING: this is a pretty outdated design draft. Don't use as a code reference.**
+
+***
+
 ## Entities not using `VkDeviceMemory`
 
 ### Render
